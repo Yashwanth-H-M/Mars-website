@@ -1,28 +1,877 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mars — Autonomous Browser Intelligence</title><meta name="description" content="Mars is an open source agent for browser workflows. Explore the product, try a local simulation, and inspect the source."><meta name="theme-color" content="#101112"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='%23e85d3b'/%3E%3Cpath d='M9 36c17-16 30-11 46-19M17 51c16-14 29-12 39-22' stroke='%23101112' stroke-width='5' fill='none'/%3E%3C/svg%3E">
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap');
-:root{--ink:#101112;--paper:#f5f3ee;--white:#fff;--accent:#e85d3b;--muted:#565858;--line:#d8d7d0;--dark:#1b1e20;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Geist,system-ui,sans-serif;line-height:1.55;font-size:16px}a{color:inherit}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ef8d72;outline-offset:3px}button:disabled{opacity:.5;cursor:not-allowed}.wrap{width:min(1120px,calc(100% - 48px));margin:auto}.top{background:var(--paper);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}nav{height:72px;display:flex;align-items:center;gap:32px;justify-content:space-between}.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:26px;letter-spacing:-1.5px}.logo svg{width:30px;height:30px}.navlinks{display:flex;gap:28px;align-items:center;font-size:14px;font-weight:500}.navlinks a{text-decoration:none;color:var(--muted)}.navlinks a:hover{color:var(--ink)}.pill,.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:8px;padding:12px 18px;font-weight:600;gap:8px;border:1px solid transparent}.button{background:var(--accent);color:#111}.button:hover{background:#ff7656}.button.ghost{background:transparent;color:inherit;border-color:var(--line)}.button.dark{background:var(--ink);color:white}.button.dark:hover{background:#343638}.pill{font-size:13px;background:var(--ink);color:white;padding:8px 14px}.hero{padding:80px 0 64px;display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:center}.kicker{font-size:13px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:9px}.dot{height:9px;width:9px;border-radius:50%;background:var(--accent);display:inline-block}.hero h1{font-size:clamp(48px,6.4vw,84px);line-height:.99;letter-spacing:-.07em;margin:24px 0 28px;font-weight:600;text-wrap:balance}.hero h1 em{font-style:normal;color:#b9432b}.hero p{font-size:19px;line-height:1.55;color:var(--muted);max-width:490px;margin:0 0 28px;text-wrap:pretty}.hero .actions{display:flex;gap:12px;flex-wrap:wrap}.micro{font-size:13px;color:var(--muted);margin-top:20px!important}.browser{border-radius:16px;background:var(--dark);border:1px solid #333735;box-shadow:0 24px 70px #1d1c1a25;overflow:hidden;color:#f0f0eb;min-width:0}.browserbar{height:42px;background:#27292b;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #414346}.lights{display:flex;gap:5px}.lights i{width:9px;height:9px;border-radius:50%;background:#777a7d}.lights i:first-child{background:#e85d3b}.browserbar .url{font-size:11px;color:#d0d3d1;background:#17191a;padding:5px 10px;border-radius:5px;flex:1;text-align:center;font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.window{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:365px}.mockpage{background:#fbfaf6;color:#171716;padding:22px 18px;position:relative}.mockhead{font-weight:700;letter-spacing:-.6px;font-size:20px;margin-bottom:20px}.sampletag{font-size:10px;font-weight:600;text-transform:uppercase;color:#675f55;letter-spacing:.05em}.samplelist{display:grid;gap:12px;margin-top:12px}.sample{padding:10px 9px;border:1px solid #d9d7ce;border-radius:6px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px}.sample span:first-child{font-weight:600}.sample.selected{outline:2px solid #c95134;background:#fff4ea}.sample small{display:block;color:#6c6c64;font-weight:400}.perspective{padding:19px 14px;min-width:0}.panelbrand{font-weight:600;display:flex;align-items:center;justify-content:space-between;font-size:13px;margin-bottom:14px}.label{font-size:10px;letter-spacing:.02em;color:#c3c6c4}.query{border:1px solid #484b4b;border-radius:8px;padding:11px;font-size:12px;line-height:1.4;color:#f4f4f1;background:#282b2c}.timeline{display:grid;gap:9px;margin:16px 0 0;font-size:11px;color:#bec2be}.step{display:flex;gap:8px;align-items:center}.check{width:16px;height:16px;display:grid;place-items:center;background:#323735;color:#cbe4bf;border-radius:50%;font-size:10px;flex:none}.output{margin-top:12px;border-radius:7px;background:#292d2c;padding:10px;font-size:12px;line-height:1.45;color:#f4f2ec}.output b{color:#e79579}.workline{margin-top:18px;border-top:1px solid #414343;padding:10px 0 0;display:flex;justify-content:space-between;color:#bcc2bc;font-family:var(--mono);font-size:10px}.hero .browser{animation:appear .7s ease-out both}@keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}.introbar{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0}.introbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:14px;font-weight:500;color:var(--muted);flex-wrap:wrap}.introbar strong{color:var(--ink);font-weight:600}.section{padding:80px 0;scroll-margin-top:82px}.section h2{font-size:clamp(32px,4.8vw,52px);letter-spacing:-.055em;line-height:1.05;font-weight:600;margin:0 0 18px;text-wrap:balance}.section .lede{font-size:17px;color:var(--muted);max-width:580px;margin:0 0 28px}.demohead{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:24px}.demohead .lede{margin-bottom:0}.notice{font-size:13px;color:var(--muted)}.lab{border:1px solid #313639;background:#121516;color:#eee;border-radius:14px;overflow:hidden}.labtop{padding:16px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #343838;gap:16px}.labtop b{font-size:14px;letter-spacing:.01em}.labtop span{font-size:12px;color:#b1b7b5}.labgrid{display:grid;grid-template-columns:1.25fr 1fr}.workspace{padding:24px;background:#faf9f5;color:var(--ink);min-width:0}.workspace h3{font-size:21px;letter-spacing:-.035em;margin:0 0 4px}.workspace p{font-size:13px;color:#65675f;margin:0 0 20px}.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}.filters label{font-size:13px;color:#42443f;font-weight:600}.filters select{font:inherit;padding:7px;border:1px solid #a6a69e;border-radius:6px;background:white;color:var(--ink)}.table{width:100%;border-collapse:collapse;font-size:13px;table-layout:auto}.table th,.table td{padding:12px 8px;text-align:left;border-bottom:1px solid #e2e1da}.table th{font-size:11px;color:#62655e;font-weight:600}.table tr.active td{background:#fce6db}.table td.price{text-align:right;font-family:var(--mono)}.control{padding:24px;min-width:0}.control h3{font-size:18px;margin:0 0 14px;font-weight:600}.runline{display:flex;gap:8px;flex-wrap:wrap}.runline button{padding:10px 16px;border-radius:7px;border:1px solid #49504d;background:#242927;color:white;font-weight:600;font-size:13px}.runline #run{background:var(--accent);color:#151515;border-color:var(--accent)}#run:hover{background:#ff7656}#state{font-family:var(--mono);font-size:12px;color:#bed6b9;margin:18px 0 10px}#trace{padding:0;margin:0;list-style:none;min-height:104px;display:grid;align-content:start;gap:7px;font-size:13px;color:#ced3ce}#trace li{padding:8px 0;border-bottom:1px solid #333936;animation:appear .25s ease}#trace li::before{content:"↳ ";color:#e85d3b}#result{padding:14px;background:#262b28;border-radius:8px;min-height:60px;font-size:14px;border:1px solid #3f4841;line-height:1.5;margin-top:12px;white-space:pre-line}#result:empty{display:none}.labfoot{padding:10px 24px;background:#202524;font-size:12px;color:#c6c9c5;line-height:1.5}.proof{background:#e9e6df}.proofflex{display:grid;grid-template-columns:.7fr 1.3fr;gap:56px;align-items:center}.video{background:#101112;border:1px solid #312f2c;border-radius:12px;overflow:hidden;aspect-ratio:16/10;display:grid;place-items:center}.video video{width:100%;max-height:100%;display:block}.textlink{font-weight:600;text-decoration:underline;text-underline-offset:4px;font-size:14px}.architecture{display:grid;grid-template-columns:.72fr 1.28fr;gap:64px;align-items:start}.archlist{border-top:1px solid var(--line)}.archrow{display:grid;grid-template-columns:42px 1fr;gap:16px;border-bottom:1px solid var(--line);padding:22px 0}.archrow .n{font-family:var(--mono);font-size:12px;color:#a0402a;padding-top:7px}.archrow h3{font-size:20px;margin:0 0 6px;letter-spacing:-.027em}.archrow p{font-size:15px;color:var(--muted);margin:0}.archrow code{font-size:12px;color:#8d3c28;font-family:var(--mono)}.techline{margin-top:22px;font-size:13px;color:var(--muted)}.end{background:#111415;color:#f5f2eb;border-top:1px solid #363d39}.end .wrap{padding:68px 0;display:flex;justify-content:space-between;gap:28px;align-items:center}.end h2{font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-.06em;margin:0 0 14px;font-weight:600}.end p{color:#c2c5bd;max-width:500px;margin:0}.end .button{flex:none}.footer{background:#111415;color:#a9b0ac;border-top:1px solid #343a35;padding:20px 0}.footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:13px;flex-wrap:wrap}.footer .logo{color:white;font-size:21px}.footer a{color:#d9ded8}.footer nav{height:auto;gap:16px;flex-wrap:wrap}.version{font-family:var(--mono);font-size:12px;color:inherit}
-@media(max-width:900px){.hero{grid-template-columns:1fr;gap:32px;padding:56px 0}.hero h1{max-width:720px;font-size:64px}.hero p{max-width:650px}.browser{max-width:750px}.architecture,.proofflex{grid-template-columns:1fr;gap:28px}.section{padding:64px 0}.labgrid{grid-template-columns:1fr 1fr}.navlinks{gap:15px}.introbar .wrap{justify-content:start;gap:24px}}@media(max-width:600px){.wrap{width:calc(100% - 32px)}nav{height:62px;gap:12px}.navlinks a:not(.pill){display:none}.hero{padding:36px 0 44px}.hero h1{font-size:48px;letter-spacing:-.065em}.hero p{font-size:17px}.window{grid-template-columns:1fr}.mockpage{padding:16px}.perspective{padding:16px}.samplelist{gap:6px}.sample{padding:7px 9px}.browserbar{padding:0 10px}.window{min-height:0}.demohead{display:block}.demohead .notice{margin-top:12px}.labgrid{grid-template-columns:1fr}.labtop,.workspace,.control{padding:16px}.labtop{flex-wrap:wrap}.table th,.table td{padding:9px 5px;font-size:12px}.end .wrap{padding:40px 0;display:block}.end .button{margin-top:24px}.section{padding:48px 0}.introbar .wrap{gap:12px;display:grid;grid-template-columns:1fr 1fr}.section h2{font-size:36px}.footer .wrap{align-items:start}.footer nav{gap:12px}.video{aspect-ratio:16/9}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-
-.install{border-top:1px solid var(--line);background:#eeece6}.install .lede{margin-bottom:30px}.installgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.installcard{background:#faf9f5;border:1px solid #d2d0c7;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px}.installcard h3{margin:0;font-size:26px;letter-spacing:-.035em}.installcard p{margin:0;color:var(--muted);font-size:15px}.installcard .browsericon{width:40px;height:40px}.installcard .button{width:100%;justify-content:center;margin-top:auto;border:1px solid #a19f96}.installcard .button:disabled{opacity:1;background:#e7e5db;color:#777873;cursor:not-allowed;border-color:#d2d0c7}.installcard .note{font-size:12px;color:#676962;font-family:var(--mono)}.steps{margin:0;padding:0;list-style:none;counter-reset:setup;display:grid;gap:8px}.steps li{display:flex;gap:10px;align-items:start;font-size:14px;color:#3d403b;counter-increment:setup}.steps li:before{content:counter(setup);font-family:var(--mono);color:#b9432b;border:1px solid #d4c8bd;border-radius:4px;min-width:22px;height:22px;display:grid;place-items:center;font-size:11px}.steps code{font-size:12px;overflow-wrap:anywhere;color:#a0402a}.installname{display:flex;align-items:center;gap:12px}.installcard a:focus-visible{outline:3px solid var(--accent)}@media(max-width:650px){.installgrid{grid-template-columns:1fr}.installcard{padding:20px}}
-</style></head>
-<body>
-<header class="top"><nav class="wrap" aria-label="Main navigation"><a class="logo" href="#" aria-label="Mars home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#e85d3b"/><path d="M5 23c10-10 21-8 30-15M11 33c10-9 17-9 25-14" fill="none" stroke="#101112" stroke-width="3.5"/></svg>Mars<span style="color:#b9432b">.</span></a><div class="navlinks"><a href="#demo">Sandbox</a><a href="#architecture">Architecture</a><a href="#install">Install</a><a class="pill" href="https://github.com/Yashwanth-H-M/Mars-browser-agent">GitHub ↗</a></div></nav></header>
-<main>
-<section class="wrap hero"><div><div class="kicker"><span class="dot"></span> Open source browser intelligence</div><h1>From intent<br>to <em>action.</em></h1><p>Meet Mars, the browser agent designed to turn natural language into structured web workflows. Research, compare and navigate without stitching every step together yourself.</p><div class="actions"><a class="button" href="#demo">Try the sandbox <span aria-hidden="true">↗</span></a><a class="button ghost" href="#recording">Watch the recording</a></div><p class="micro">Built for Chrome and Edge. Extension currently in active development.</p></div>
-<div class="browser" aria-label="Illustrated browser workflow preview"><div class="browserbar"><div class="lights"><i></i><i></i><i></i></div><div class="url">sandbox.mars / catalog</div></div><div class="window"><div class="mockpage"><div class="sampletag">Illustrative catalog</div><div class="mockhead">Field Supply</div><div class="samplelist"><div class="sample"><span>Blue kettle<small>Kitchen</small></span><b>$49.90</b></div><div class="sample selected"><span>Green teapot<small>Kitchen</small></span><b>$22.00</b></div><div class="sample"><span>Red toaster<small>Kitchen</small></span><b>$34.50</b></div></div></div><div class="perspective"><div class="panelbrand">Mars <span class="label">Example workflow</span></div><div class="query">Find the cheapest kitchen item under $40.</div><div class="timeline"><div class="step"><span class="check">✓</span> Read catalog</div><div class="step"><span class="check">✓</span> Filter by budget</div><div class="step"><span class="check">✓</span> Compare qualifying prices</div></div><div class="output"><b>Green teapot</b> is the cheapest qualifying item at $22.00.</div><div class="workline"><span>READ ONLY</span><span>NO PURCHASE</span></div></div></div></div></section>
-<div class="introbar"><div class="wrap"><span><strong>Browser native</strong> • MV3 extension</span><span><strong>Model choice</strong> • Cloud or local endpoints</span><span><strong>Open source</strong> • Apache 2.0</span></div></div>
-<section id="demo" class="section wrap"><div class="demohead"><div><h2>Try a workflow.</h2><p class="lede">Choose a budget and follow the action trace as a local example reads, filters and compares a catalog.</p></div><span class="notice">Interactive simulation • No AI API or real browser control</span></div>
-<div class="lab"><div class="labtop"><b>✳ Mars / Workflow lab</b><span>Sandbox · Sample data only</span></div><div class="labgrid"><div class="workspace"><h3>Field Supply</h3><p>Example product catalog</p><div class="filters"><label for="budget">Maximum price</label><select id="budget"><option value="40">$40</option><option value="25">$25</option><option value="60">$60</option><option value="15">$15</option></select><label for="operation">Task</label><select id="operation"><option value="cheapest">Find cheapest</option><option value="shortlist">Shortlist all</option></select></div><table class="table"><thead><tr><th scope="col">Product</th><th scope="col">Category</th><th scope="col">Price</th></tr></thead><tbody id="catalog"><tr data-price="49.90"><td>Blue kettle</td><td>Kitchen</td><td class="price">$49.90</td></tr><tr data-price="22"><td>Green teapot</td><td>Kitchen</td><td class="price">$22.00</td></tr><tr data-price="34.50"><td>Red toaster</td><td>Kitchen</td><td class="price">$34.50</td></tr><tr data-price="18.75"><td>Canvas pouch</td><td>Travel</td><td class="price">$18.75</td></tr></tbody></table></div>
-<div class="control"><h3>Task runner</h3><div class="runline"><button id="run" type="button">Run workflow ↗</button><button id="stop" disabled type="button">Stop</button><button id="reset" type="button">Reset</button></div><div id="state" role="status">READY</div><ol id="trace" aria-label="Action trace"></ol><div id="result" role="status" aria-live="polite"></div></div></div><div class="labfoot">The sandbox runs actual JavaScript against the sample catalog. It illustrates the workflow pattern; it does not represent a live LLM benchmark or execute on external websites.</div></div><noscript><p>Enable JavaScript to run the local workflow simulation. The product recording below is available without it.</p></noscript></section>
-<section id="recording" class="section proof"><div class="wrap proofflex"><div><h2>See Mars in action.</h2><p class="lede">A real 20 second recording of the existing extension comparing the length of a day on Earth and Mars using published planetary information.</p><p class="notice">Recorded earlier development build. The next version is being redesigned and tested.</p><a class="textlink" href="https://yashwanth-hm.vercel.app/mars-comparison.mp4">Open full recording ↗</a></div><div class="video"><video controls playsinline preload="metadata" aria-label="Mars browser agent demonstration" src="https://yashwanth-hm.vercel.app/mars-comparison.mp4">Your browser does not support this video.</video></div></div></section>
-<section id="architecture" class="section wrap architecture"><div><h2>Built around the browser.</h2><p class="lede">Mars separates model decisions from browser execution. The source includes a typed agent loop, browser tooling and a side panel interface.</p><p class="techline">Vercel AI SDK · CDP · Puppeteer · TypeScript · WXT · React · IndexedDB</p></div><div class="archlist"><article class="archrow"><span class="n">01</span><div><h3>Interpret intent</h3><p>A model adapter turns natural-language requests into structured tool proposals.</p><code>Vercel AI SDK / TypeScript</code></div></article><article class="archrow"><span class="n">02</span><div><h3>Observe and execute</h3><p>The browser-control layer uses page structure, accessibility information and Chrome DevTools Protocol to interact with web interfaces.</p><code>CDP / Puppeteer / Manifest V3</code></div></article><article class="archrow"><span class="n">03</span><div><h3>Verify and return</h3><p>The project uses action receipts and state checks. The current engineering work focuses on dependable permissions, cancellation and outcome verification.</p><code>React / IndexedDB / Vitest</code></div></article></div></section>
-<section id="install" class="section install"><div class="wrap"><h2>Choose your browser.</h2><p class="lede">Try the existing Chrome development build. A validated production release and the Edge Add-ons listing are still in progress.</p><div class="installgrid"><article class="installcard"><div class="installname"><svg class="browsericon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#e94235"/><path d="M20 20 36 10A18 18 0 0 1 20 38Z" fill="#f9c540"/><path d="M20 20 20 38A18 18 0 0 1 4 10Z" fill="#34a853"/><circle cx="20" cy="20" r="8.5" fill="#4285f4" stroke="#fff" stroke-width="2"/></svg><h3>Google Chrome</h3></div><p>Download the original public v0.3.1 build for evaluation. Use a fresh test profile and avoid sensitive accounts or data.</p><a class="button dark" id="chrome-download" href="https://github.com/Yashwanth-H-M/Mars-browser-agent/releases/download/v0.3.1/mars-0.3.1.zip">Download Chrome ZIP · v0.3.1 ↗</a><p id="chrome-status" class="note">Earlier development build, not production-ready. <a href="https://github.com/Yashwanth-H-M/Mars-browser-agent/releases/tag/v0.3.1">Release notes</a>.</p><ol class="steps"><li>Download and extract the ZIP.</li><li>Open <code>chrome://extensions</code>.</li><li>Enable Developer mode, then select Load unpacked.</li><li>Select the folder containing <code>manifest.json</code>.</li></ol></article><article class="installcard"><div class="installname"><svg class="browsericon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#147cc3"/><path d="M3 22c2-14 13-17 23-13 9 3 13 11 7 17-4-5-14-6-21 0-4 4 0 10 9 10C8 37 1 31 3 22" fill="#35c78e"/><path d="M4 22c6-9 18-10 30-5 4 2 4 7-1 9-6-3-16-4-21 1-2 3 0 7 7 9C8 35 2 30 4 22Z" fill="#0b55a2"/></svg><h3>Microsoft Edge</h3></div><p>Install from Microsoft Edge Add-ons once the extension has passed certification. Edge then handles future updates.</p><button class="button dark" disabled type="button">Edge listing coming soon</button><p class="note">Not yet published to Edge Add-ons.</p><ol class="steps"><li>Open the official Mars listing when available.</li><li>Click Get and review the requested permissions.</li><li>Confirm installation and pin Mars to the toolbar.</li></ol></article></div><p class="micro">Development installs are for trusted test builds. Please review the repository’s privacy and security documentation before installing.</p></div></section><section class="end"><div class="wrap"><div><h2>Explore the open source project.</h2><p>Mars is in active development. Review the source, privacy notes and release information before installing; the next build is pending browser validation.</p><p id="release" class="version" style="margin-top:16px">Available development build: v0.3.1 · <a class="textlink" href="https://github.com/Yashwanth-H-M/Mars-browser-agent/releases/tag/v0.3.1">Release notes ↗</a></p></div><a class="button" href="https://github.com/Yashwanth-H-M/Mars-browser-agent">View GitHub source ↗</a></div></section>
-</main><footer class="footer"><div class="wrap"><span class="logo">Mars<span style="color:#e85d3b">.</span></span><span>Built by Yashwanth H M</span><nav aria-label="Footer"><a href="https://github.com/Yashwanth-H-M/Mars-browser-agent/blob/main/PRIVACY.md">Privacy</a><a href="https://github.com/Yashwanth-H-M/Mars-browser-agent/blob/main/SECURITY.md">Security</a><a href="https://github.com/Yashwanth-H-M/Mars-browser-agent/releases">Releases</a></nav></div></footer>
-<script>
-(()=>{const $=id=>document.getElementById(id),rows=Array.from(document.querySelectorAll('#catalog tr'));const run=$('run'),stop=$('stop'),reset=$('reset'),state=$('state'),trace=$('trace'),result=$('result'),budget=$('budget'),operation=$('operation');let epoch=0,timers=[];function clear(){timers.forEach(clearTimeout);timers=[];epoch++}function idle(){run.disabled=false;stop.disabled=true;budget.disabled=false;operation.disabled=false}function clean(){trace.replaceChildren();result.textContent='';rows.forEach(r=>r.classList.remove('active'))}function log(v){const li=document.createElement('li');li.textContent=v;trace.append(li)}function later(ms,fn){const generation=epoch;timers.push(setTimeout(()=>{if(generation===epoch)fn()},ms))}const cash=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);run.addEventListener('click',()=>{clear();clean();state.textContent='RUNNING';run.disabled=true;stop.disabled=false;budget.disabled=true;operation.disabled=true;const ceiling=Number(budget.value),mode=operation.value;const items=rows.map(r=>({r,name:r.cells[0].textContent,price:Number(r.dataset.price)}));const selected=items.filter(x=>x.price<=ceiling).sort((a,b)=>a.price-b.price);log('Read '+items.length+' catalog entries');later(500,()=>log('Filter items at or below '+cash(ceiling)));later(1100,()=>{log('Compare '+selected.length+' qualifying results');(mode==='cheapest'?selected.slice(0,1):selected).forEach(x=>x.r.classList.add('active'))});later(1700,()=>{if(!selected.length)result.textContent='No items match this budget.';else if(mode==='cheapest')result.textContent=selected[0].name+' is the cheapest qualifying item at '+cash(selected[0].price)+'.';else result.textContent=selected.map(x=>x.name+' · '+cash(x.price)).join('\n');log('Result verified against local fixture');state.textContent='COMPLETE';idle()})});stop.addEventListener('click',()=>{clear();rows.forEach(r=>r.classList.remove('active'));result.textContent='Stopped before completion. No external action was taken.';state.textContent='STOPPED';log('Run cancelled');idle()});reset.addEventListener('click',()=>{clear();clean();state.textContent='READY';idle()});})();
-
-</script></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#09090b" />
+    <title>Mars — Open-source AI browser agent for Chrome and Edge</title>
+    <meta
+      name="description"
+      content="Ask questions about a page, compare tabs and complete browser tasks with Mars. Choose your own cloud or local model. Download the open-source extension."
+    />
+    <meta property="og:title" content="Mars — Your browser, on a mission." />
+    <meta
+      property="og:description"
+      content="An open-source AI browser agent for Chrome and Edge. Bring your own model and choose how much Mars does for you."
+    />
+    <meta property="og:image" content="https://mars-website-phi.vercel.app/share.jpg" />
+    <meta
+      property="og:image:alt"
+      content="Mars, an open-source browser agent, beside a sunlit Martian horizon"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mars-website-phi.vercel.app/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://mars-website-phi.vercel.app/" />
+    <link rel="icon" href="/mars.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/site.css" />
+    <script src="/site.js" defer></script>
+  </head>
+  <body id="top">
+    <svg xmlns="http://www.w3.org/2000/svg" class="defs" width="0" height="0" aria-hidden="true">
+      <defs>
+        <symbol id="i-download" viewBox="0 0 24 24">
+          <path
+            d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="i-out" viewBox="0 0 24 24">
+          <path
+            d="M5 19 19 5M6 5h13v13"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="i-right" viewBox="0 0 24 24">
+          <path
+            d="M3 12h17m-7-7 7 7-7 7"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24">
+          <path
+            d="m5 5 14 14M5 19 19 5"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24">
+          <path
+            d="M2 7h20M2 17h20"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="i-replay" viewBox="0 0 24 24">
+          <path
+            d="M3 10a9 9 0 1 1 2.25 8M3 4v6h6"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path
+            d="m5 12 4.2 4.2L19 6.5"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="i-plane" viewBox="0 0 24 24">
+          <path
+            d="m20.3 3.7c.9 1.3.2 3-.7 3.9l-4 4 1.6 8.4-2 2-4.2-7-4 3.1.3 3.3-1.3.8-1.6-3.3L1 17l.9-1.3 3.1.4 3.2-4-7-4.2 2-2 8.5 1.6 4-4c1-.9 3.3-1.3 4.6.2Z"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="i-chev" viewBox="0 0 24 24">
+          <path
+            d="m9 5 7 7-7 7"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="i-down" viewBox="0 0 24 24">
+          <path
+            d="m5 9 7 7 7-7"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24">
+          <path
+            d="M7 19 3 22V8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v6a5 5 0 0 1-5 5ZM8 9h8m-8 4h5"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="i-agent" viewBox="0 0 24 24">
+          <path
+            d="m4 3 16 7-7 2-2 7-7-16Zm9 9 7 8"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="i-turbo" viewBox="0 0 24 24">
+          <path
+            d="M13 2 3 14h8l-1 8 11-13h-8l1-7Z"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24">
+          <path
+            d="M3 12h18M12 3v18"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24">
+          <path
+            d="M8 8h12v13H8zM16 5V3H3v13h2"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="i-stop" viewBox="0 0 24 24">
+          <path
+            d="M5 5h14v14H5z"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24">
+          <path
+            d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4M12 15v2"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="i-list" viewBox="0 0 24 24">
+          <path
+            d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="i-undo" viewBox="0 0 24 24">
+          <path
+            d="M3 11a9 9 0 1 1 2 6M3 5v6h6"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="i-book" viewBox="0 0 24 24">
+          <path
+            d="M12 6C8 3 5 4 2 4v15c3 0 6-1 10 2 4-3 7-2 10-2V4c-3 0-6-1-10 2v15"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="i-github" viewBox="0 0 24 24">
+          <path
+            d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+          />
+        </symbol>
+        <symbol id="i-googlechrome" viewBox="0 0 24 24">
+          <path
+            d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728Z"
+          />
+        </symbol>
+        <symbol id="i-openai" viewBox="0 0 24 24">
+          <path
+            d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"
+          />
+        </symbol>
+        <symbol id="i-ollama" viewBox="0 0 24 24">
+          <path
+            d="M16.361 10.26a.894.894 0 0 0-.558.47l-.072.148.001.207c0 .193.004.217.059.353.076.193.152.312.291.448.24.238.51.3.872.205a.86.86 0 0 0 .517-.436.752.752 0 0 0 .08-.498c-.064-.453-.33-.782-.724-.897a1.06 1.06 0 0 0-.466 0zm-9.203.005c-.305.096-.533.32-.65.639a1.187 1.187 0 0 0-.06.52c.057.309.31.59.598.667.362.095.632.033.872-.205.14-.136.215-.255.291-.448.055-.136.059-.16.059-.353l.001-.207-.072-.148a.894.894 0 0 0-.565-.472 1.02 1.02 0 0 0-.474.007Zm4.184 2c-.131.071-.223.25-.195.383.031.143.157.288.353.407.105.063.112.072.117.136.004.038-.01.146-.029.243-.02.094-.036.194-.036.222.002.074.07.195.143.253.064.052.076.054.255.059.164.005.198.001.264-.03.169-.082.212-.234.15-.525-.052-.243-.042-.28.087-.355.137-.08.281-.219.324-.314a.365.365 0 0 0-.175-.48.394.394 0 0 0-.181-.033c-.126 0-.207.03-.355.124l-.085.053-.053-.032c-.219-.13-.259-.145-.391-.143a.396.396 0 0 0-.193.032zm.39-2.195c-.373.036-.475.05-.654.086-.291.06-.68.195-.951.328-.94.46-1.589 1.226-1.787 2.114-.04.176-.045.234-.045.53 0 .294.005.357.043.524.264 1.16 1.332 2.017 2.714 2.173.3.033 1.596.033 1.896 0 1.11-.125 2.064-.727 2.493-1.571.114-.226.169-.372.22-.602.039-.167.044-.23.044-.523 0-.297-.005-.355-.045-.531-.288-1.29-1.539-2.304-3.072-2.497a6.873 6.873 0 0 0-.855-.031zm.645.937a3.283 3.283 0 0 1 1.44.514c.223.148.537.458.671.662.166.251.26.508.303.82.02.143.01.251-.043.482-.08.345-.332.705-.672.957a3.115 3.115 0 0 1-.689.348c-.382.122-.632.144-1.525.138-.582-.006-.686-.01-.853-.042-.57-.107-1.022-.334-1.35-.68-.264-.28-.385-.535-.45-.946-.03-.192.025-.509.137-.776.136-.326.488-.73.836-.963.403-.269.934-.46 1.422-.512.187-.02.586-.02.773-.002zm-5.503-11a1.653 1.653 0 0 0-.683.298C5.617.74 5.173 1.666 4.985 2.819c-.07.436-.119 1.04-.119 1.503 0 .544.064 1.24.155 1.721.02.107.031.202.023.208a8.12 8.12 0 0 1-.187.152 5.324 5.324 0 0 0-.949 1.02 5.49 5.49 0 0 0-.94 2.339 6.625 6.625 0 0 0-.023 1.357c.091.78.325 1.438.727 2.04l.13.195-.037.064c-.269.452-.498 1.105-.605 1.732-.084.496-.095.629-.095 1.294 0 .67.009.803.088 1.266.095.555.288 1.143.503 1.534.071.128.243.393.264.407.007.003-.014.067-.046.141a7.405 7.405 0 0 0-.548 1.873c-.062.417-.071.552-.071.991 0 .56.031.832.148 1.279L3.42 24h1.478l-.05-.091c-.297-.552-.325-1.575-.068-2.597.117-.472.25-.819.498-1.296l.148-.29v-.177c0-.165-.003-.184-.057-.293a.915.915 0 0 0-.194-.25 1.74 1.74 0 0 1-.385-.543c-.424-.92-.506-2.286-.208-3.451.124-.486.329-.918.544-1.154a.787.787 0 0 0 .223-.531c0-.195-.07-.355-.224-.522a3.136 3.136 0 0 1-.817-1.729c-.14-.96.114-2.005.69-2.834.563-.814 1.353-1.336 2.237-1.475.199-.033.57-.028.776.01.226.04.367.028.512-.041.179-.085.268-.19.374-.431.093-.215.165-.333.36-.576.234-.29.46-.489.822-.729.413-.27.884-.467 1.352-.561.17-.035.25-.04.569-.04.319 0 .398.005.569.04a4.07 4.07 0 0 1 1.914.997c.117.109.398.457.488.602.034.057.095.177.132.267.105.241.195.346.374.43.14.068.286.082.503.045.343-.058.607-.053.943.016 1.144.23 2.14 1.173 2.581 2.437.385 1.108.276 2.267-.296 3.153-.097.15-.193.27-.333.419-.301.322-.301.722-.001 1.053.493.539.801 1.866.708 3.036-.062.772-.26 1.463-.533 1.854a2.096 2.096 0 0 1-.224.258.916.916 0 0 0-.194.25c-.054.109-.057.128-.057.293v.178l.148.29c.248.476.38.823.498 1.295.253 1.008.231 2.01-.059 2.581a.845.845 0 0 0-.044.098c0 .006.329.009.732.009h.73l.02-.074.036-.134c.019-.076.057-.3.088-.516.029-.217.029-1.016 0-1.258-.11-.875-.295-1.57-.597-2.226-.032-.074-.053-.138-.046-.141.008-.005.057-.074.108-.152.376-.569.607-1.284.724-2.228.031-.26.031-1.378 0-1.628-.083-.645-.182-1.082-.348-1.525a6.083 6.083 0 0 0-.329-.7l-.038-.064.131-.194c.402-.604.636-1.262.727-2.04a6.625 6.625 0 0 0-.024-1.358 5.512 5.512 0 0 0-.939-2.339 5.325 5.325 0 0 0-.95-1.02 8.097 8.097 0 0 1-.186-.152.692.692 0 0 1 .023-.208c.208-1.087.201-2.443-.017-3.503-.19-.924-.535-1.658-.98-2.082-.354-.338-.716-.482-1.15-.455-.996.059-1.8 1.205-2.116 3.01a6.805 6.805 0 0 0-.097.726c0 .036-.007.066-.015.066a.96.96 0 0 1-.149-.078A4.857 4.857 0 0 0 12 3.03c-.832 0-1.687.243-2.456.698a.958.958 0 0 1-.148.078c-.008 0-.015-.03-.015-.066a6.71 6.71 0 0 0-.097-.725C8.997 1.392 8.337.319 7.46.048a2.096 2.096 0 0 0-.585-.041Zm.293 1.402c.248.197.523.759.682 1.388.03.113.06.244.069.292.007.047.026.152.041.233.067.365.098.76.102 1.24l.002.475-.12.175-.118.178h-.278c-.324 0-.646.041-.954.124l-.238.06c-.033.007-.038-.003-.057-.144a8.438 8.438 0 0 1 .016-2.323c.124-.788.413-1.501.696-1.711.067-.05.079-.049.157.013zm9.825-.012c.17.126.358.46.498.888.28.854.36 2.028.212 3.145-.019.14-.024.151-.057.144l-.238-.06a3.693 3.693 0 0 0-.954-.124h-.278l-.119-.178-.119-.175.002-.474c.004-.669.066-1.19.214-1.772.157-.623.434-1.185.68-1.382.078-.062.09-.063.159-.012z"
+          />
+        </symbol>
+        <symbol id="i-claude" viewBox="0 0 24 24">
+          <path
+            d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"
+          />
+        </symbol>
+        <symbol id="i-googlegemini" viewBox="0 0 24 24">
+          <path
+            d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"
+          />
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24">
+          <path
+            d="M6.2 4.6a1.5 1.5 0 0 1 2.3-1.3l12 7.4a1.5 1.5 0 0 1 0 2.6l-12 7.4a1.5 1.5 0 0 1-2.3-1.3Z"
+          />
+        </symbol>
+        <symbol id="i-edge" viewBox="0 0 24 24">
+          <path
+            d="M21.5 18.1c-2.1 3.4-6 5-9.5 5A11.2 11.2 0 0 1 .9 12.8c1.2-2.6 4.6-4.5 7.7-3.3-2.4 2.3-.9 6.1 2.4 7.7 2.2 1.2 6.3 1.9 10.5.9ZM1 10C2 4.5 6.6.8 12 .8c6.6 0 11.2 4.6 11.2 10.2 0 3.1-2.1 5.6-6.2 5.6-2.1 0-4.4-.7-5.3-2 1.9.3 4.4-.9 4.4-3.2 0-2.4-2.4-4.3-6.5-4.3C6 7.1 3.3 8.1 1 10Z"
+          />
+        </symbol>
+        <symbol id="i-router" viewBox="0 0 24 24">
+          <path
+            fill="none"
+            d="M1 12c6 0 6-7 13-7h6m-5-4 5 4-5 4M1 12c6 0 6 7 13 7h6m-5-4 5 4-5 4"
+            stroke="currentColor"
+            stroke-width="2.6"
+            stroke-linejoin="round"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="brand" href="#top" aria-label="Mars home"
+          ><img src="/mars.svg" alt="" class="mark" width="36" height="36" />Mars</a
+        >
+        <nav class="links" id="nav" aria-label="Main">
+          <a href="#demo">Modes</a>
+          <a href="#architecture">How it works</a>
+          <a href="#install">Install</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="actions">
+          <a
+            class="github"
+            href="https://github.com/Yashwanth-H-M/Mars-browser-agent"
+            aria-label="Mars on GitHub"
+            ><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-github" /></svg
+            ><span>GitHub</span
+            ><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-out" /></svg
+          ></a>
+          <a class="small-button" href="#install"
+            >Get Mars
+            <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-download" /></svg
+          ></a>
+          <button
+            type="button"
+            class="menu"
+            aria-label="Navigation menu"
+            aria-controls="nav"
+            aria-expanded="false"
+          >
+            <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-menu" /></svg>
+            <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-close" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="headline">
+        <div class="art" aria-hidden="true">
+          <img
+            class="planet"
+            fetchpriority="high"
+            width="1440"
+            height="760"
+            alt=""
+            src="/planet-2016.webp"
+            srcset="/planet-1152.webp 1152w, /planet-2016.webp 2016w, /planet-2880.webp 2880w"
+            sizes="(max-width: 740px) 900px, (max-width: 1120px) 1180px, 100vw"
+          />
+          <svg class="track" viewBox="0 0 1440 760" fill="none">
+            <defs>
+              <linearGradient id="path" x1="565" y1="560" x2="1420" y2="70" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fff1d9" stop-opacity="0" />
+                <stop offset=".24" stop-color="#fff1d9" stop-opacity=".38" />
+                <stop offset=".51" stop-color="#fff1d9" stop-opacity=".18" />
+                <stop offset="1" stop-color="#fff1d9" stop-opacity=".45" />
+              </linearGradient>
+              <radialGradient id="beacon">
+                <stop stop-color="#ffab81" />
+                <stop offset=".25" stop-color="#ff622a" stop-opacity=".58" />
+                <stop offset="1" stop-color="#ff4e1b" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <path d="M 626 672 C 388 440 950 -15 1510 36" stroke="url(#path)" stroke-width="1" />
+            <g transform="translate(776.62 242)">
+              <circle r="16" fill="url(#beacon)" />
+              <circle r="3.5" fill="#ffd8b2" />
+            </g>
+          </svg>
+        </div>
+        <div class="sky" aria-hidden="true"></div>
+        <div class="wrap hero-body">
+          <div class="intro">
+            <a href="https://github.com/Yashwanth-H-M/Mars-browser-agent/releases/latest" class="release"
+              ><span></span>v0.12.27 <b></b> See what’s new
+              <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-right" /></svg
+            ></a>
+            <h1 id="headline">Your browser,<br /><em>on a mission.</em></h1>
+            <p>
+              Mars is an open-source AI browser agent that reads pages, compares tabs, and gets tasks done
+              with the model you choose.
+            </p>
+            <div class="cta">
+              <a
+                id="chrome-download"
+                class="button hot"
+                href="https://github.com/Yashwanth-H-M/Mars-browser-agent/releases/download/v0.12.27/Mars-0.12.27-WXT.zip"
+                ><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-download" /></svg>
+                Download Mars</a
+              >
+              <a class="button quiet film" href="https://yashwanth-hm.vercel.app/mars-comparison.mp4"
+                ><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-play" /></svg> Watch
+                demo</a
+              >
+            </div>
+            <div class="compat" id="chrome-status">
+              <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-googlechrome" /></svg>
+              <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-edge" /></svg
+              ><span>Chrome &amp; Edge</span><b>·</b><span>Free &amp; open source</span>
+            </div>
+          </div>
+          <div class="sample" role="group" aria-label="Illustrative flight comparison using sample data">
+            <header>
+              <img src="/mars.svg" alt="" class="mark" width="36" height="36" /> <strong>Mars</strong
+              ><span>Agent</span>
+              <button type="button" id="replay" aria-label="Replay example">
+                <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-replay" /></svg>
+                Replay example
+              </button>
+            </header>
+            <p class="query">Compare these flights to Tokyo and find the cheapest nonstop.</p>
+            <ol class="trace">
+              <li>
+                <span
+                  ><svg class="ico" width="20" height="20" aria-hidden="true">
+                    <use href="#i-check" /></svg></span
+                >Read 3 flight tabs
+              </li>
+              <li>
+                <span
+                  ><svg class="ico" width="20" height="20" aria-hidden="true">
+                    <use href="#i-check" /></svg></span
+                >Compared nonstop fares
+              </li>
+            </ol>
+            <button type="button" class="fare" aria-haspopup="dialog">
+              <span class="sr">Compare example flights. </span>
+              <span class="ticket"
+                ><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-plane" /></svg
+              ></span>
+              <span class="route"
+                >SFO
+                <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-right" /></svg>
+                HND<small>Nonstop · 11h 10m</small></span
+              >
+              <strong>$742</strong>
+              <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-chev" /></svg>
+            </button>
+            <span id="sample-status" class="sr" role="status"></span>
+          </div>
+        </div>
+      </section>
+      <div class="models wrap" role="group" aria-label="Supported providers">
+        <p>Bring your own model</p>
+        <ul>
+          <li class="openai">
+            <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-openai" /></svg>OpenAI
+          </li>
+          <li class="claude">
+            <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-claude" /></svg>Claude
+          </li>
+          <li class="gemini">
+            <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-googlegemini" /></svg
+            >Gemini
+          </li>
+          <li class="router">
+            <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-router" /></svg
+            >OpenRouter
+          </li>
+          <li class="ollama">
+            <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-ollama" /></svg>Ollama
+          </li>
+        </ul>
+      </div>
+      <section id="demo" class="wrap block modes split" aria-labelledby="modes-heading">
+        <div>
+          <p class="eyebrow">Three modes</p>
+          <h2 id="modes-heading">You decide <em>how far.</em></h2>
+          <p class="lede">Choose a mode to see how Mars would handle a sample shopping list.</p>
+          <div class="choices" role="group" aria-label="Choose a mode for the example">
+            <button type="button" aria-pressed="false" data-mode="chat">
+              <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-chat" /></svg>
+              <span
+                ><strong>Chat</strong>Ask about the current page. Chat reads a fresh view when available and
+                can’t change the page.</span
+              ><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-right" /></svg>
+            </button>
+            <button type="button" aria-pressed="true" data-mode="agent">
+              <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-agent" /></svg>
+              <span
+                ><strong>Agent <small>Default</small></strong
+                >Let Mars navigate and fill forms. Review sensitive changes and controls it’s unsure
+                about.</span
+              ><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-right" /></svg>
+            </button>
+            <button type="button" aria-pressed="false" data-mode="turbo">
+              <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-turbo" /></svg>
+              <span
+                ><strong>Turbo</strong>Let Mars act without routine approval cards. It can send, delete,
+                upload, and grant website access.</span
+              ><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-right" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="lab">
+          <div class="window">
+            <div class="window-top">
+              <span class="lights" aria-hidden="true"></span
+              ><span
+                ><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-lock" /></svg>
+                Sample store</span
+              >
+              <span id="state">Agent</span>
+            </div>
+            <div class="shop">
+              <div class="shop-name"><strong>Field Supply</strong><span>Sample catalog</span></div>
+              <ul id="catalog">
+                <li data-price="4990">
+                  <span class="object kettle"
+                    ><svg viewBox="0 0 48 48" aria-hidden="true">
+                      <path d="M29 12Q44 6 41 23Q40 30 32 31" fill="none" stroke="#212938" stroke-width="4" />
+                      <path d="M14 13 3 10l10 18Z" fill="#386395" />
+                      <path d="M14 9H31L36 36Q36 41 31 41H14Q10 40 11 35Z" fill="#5479ab" />
+                      <path d="M14 10H31M14 40h18" stroke="#233451" stroke-width="3" />
+                      <path d="M21 7h6" stroke="#303445" stroke-width="4" /></svg></span
+                  ><span>Blue kettle<small>Kitchen</small></span
+                  ><b>$49.90</b>
+                </li>
+                <li data-price="2200">
+                  <span class="object pot"
+                    ><svg viewBox="0 0 48 48" aria-hidden="true">
+                      <path
+                        d="M30 18Q44 12 43 25Q42 31 34 33"
+                        stroke="#334a42"
+                        stroke-width="3"
+                        fill="none"
+                      />
+                      <path
+                        d="M17 20Q2 26 3 13Q10 17 15 15M16 16H31Q45 31 30 38L16 38Q2 31 16 16"
+                        fill="#54816b"
+                      />
+                      <path d="M13 15Q23 6 33 15" fill="#2a4b3a" />
+                      <circle cx="23" cy="9" r="3" fill="#2f423b" /></svg></span
+                  ><span>Green teapot<small>Kitchen</small></span
+                  ><b>$22.00</b>
+                </li>
+                <li data-price="3450">
+                  <span class="object toaster"
+                    ><svg viewBox="0 0 48 48" aria-hidden="true">
+                      <path d="M12 38H37" stroke="#44281b" stroke-width="5" />
+                      <rect x="6" y="12" width="36" height="26" rx="7" fill="#cf5936" />
+                      <path d="M12 14H35" stroke="#681e0e" stroke-width="3" stroke-linecap="round" />
+                      <circle fill="#e6ba8f" cx="33" cy="29" r="4" /></svg></span
+                  ><span>Red toaster<small>Kitchen</small></span
+                  ><b>$34.50</b>
+                </li>
+                <li data-price="1875">
+                  <span class="object pouch"
+                    ><svg viewBox="0 0 48 48" aria-hidden="true">
+                      <path d="M8 13H40L44 36Q44 38 40 38H8Q4 38 4 36Z" fill="#b48958" />
+                      <path d="M8 13H40M38 13l6 5" stroke="#543e2e" stroke-width="2.5" />
+                      <path d="M18 24H29" stroke="#eee4c9" stroke-width="6" /></svg></span
+                  ><span>Canvas pouch<small>Travel</small></span
+                  ><b>$18.75</b>
+                </li>
+              </ul>
+            </div>
+            <div class="runner">
+              <div class="fields">
+                <label for="operation"
+                  >Kitchen task<select id="operation">
+                    <option value="all">Shortlist all</option>
+                    <option value="first">Find cheapest</option>
+                  </select></label
+                >
+                <label for="budget"
+                  >Max price<select id="budget">
+                    <option>$40</option>
+                    <option>$60</option>
+                    <option>$25</option>
+                    <option>$15</option>
+                  </select></label
+                >
+              </div>
+              <div id="trace" role="status" aria-atomic="true">
+                <span id="result">Review the matches before adding them to the list.</span>
+              </div>
+              <div class="controls">
+                <button id="run" type="button" class="hot">
+                  <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-play" /></svg>
+                  <span>Run example</span>
+                </button>
+                <button id="stop" type="button" hidden>Stop</button>
+                <button id="reset" type="button">
+                  <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-replay" /></svg>
+                  Reset
+                </button>
+              </div>
+              <noscript>Enable JavaScript to run this example.</noscript>
+            </div>
+          </div>
+          <p class="caption">Interactive simulation · Sample data only · No AI calls or purchases</p>
+        </div>
+      </section>
+      <section id="architecture" class="wrap block story split" aria-labelledby="story-heading">
+        <figure id="recording">
+          <a
+            href="https://yashwanth-hm.vercel.app/mars-comparison.mp4"
+            class="screen film"
+            aria-label="0:20 — Play a recording of an earlier Mars build"
+          >
+            <img
+              loading="lazy"
+              src="/comparison.webp"
+              width="960"
+              height="570"
+              alt="An earlier version of Mars comparing the lengths of a day on Earth and Mars from two NASA pages"
+            />
+            <span class="play"
+              ><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-play" /></svg></span
+            ><span class="duration">0:20</span>
+          </a>
+          <figcaption class="caption">
+            Product recording · Earlier build · Earth and Mars compared across two tabs
+          </figcaption>
+        </figure>
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2 id="story-heading">Inside <em>a task.</em></h2>
+          <ol class="steps">
+            <li>
+              <strong>Start with a goal</strong>Open the side panel and ask Mars to compare two pages. Share
+              the tabs you want it to use.
+            </li>
+            <li>
+              <strong>Follow the work</strong>Your model proposes steps. Mars checks the target and site
+              permissions before it acts in the browser.
+            </li>
+            <li>
+              <strong>Check the result</strong>Mars checks what changed and reports what it could verify.
+              Review the sources before relying on the answer.
+            </li>
+          </ol>
+          <a
+            class="text-link"
+            href="https://github.com/Yashwanth-H-M/Mars-browser-agent/blob/main/BLUEPRINT.md"
+            >Explore the architecture
+            <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-out" /></svg
+          ></a>
+        </div>
+      </section>
+      <section id="install" class="installation" aria-labelledby="install-heading">
+        <div class="wrap split">
+          <div class="install-copy">
+            <p class="eyebrow">Get started</p>
+            <h2 id="install-heading">Install <em>Mars.</em></h2>
+            <p>
+              One extension ZIP for both browsers. Extract it first, then load the folder that contains
+              <code>manifest.json</code>.
+            </p>
+            <a
+              class="button dark"
+              href="https://github.com/Yashwanth-H-M/Mars-browser-agent/releases/download/v0.12.27/Mars-0.12.27-WXT.zip"
+              ><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-download" /></svg>
+              Download Mars</a
+            >
+            <div class="version" id="release">
+              v0.12.27 <span>·</span>
+              <a href="https://github.com/Yashwanth-H-M/Mars-browser-agent/releases/latest"
+                >Latest release
+                <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-out" /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="guide">
+            <div class="browser-pick" role="group" aria-label="Show installation steps for">
+              <button type="button" aria-pressed="true" data-browser="chrome">
+                <svg class="ico" width="20" height="20" aria-hidden="true">
+                  <use href="#i-googlechrome" />
+                </svg>
+                Chrome
+              </button>
+              <button type="button" aria-pressed="false" data-browser="edge">
+                <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-edge" /></svg> Edge
+              </button>
+            </div>
+            <ol class="steps">
+              <li>
+                <strong>Open <span id="browser-name">Chrome’s</span> extensions page</strong>Paste this
+                address into the address bar.
+                <div class="address">
+                  <code id="address">chrome://extensions</code
+                  ><button id="copy" type="button" aria-describedby="address">
+                    <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-copy" /></svg
+                    ><span>Copy</span>
+                  </button>
+                </div>
+                <noscript>For Microsoft Edge, use <code>edge://extensions</code>.</noscript>
+              </li>
+              <li>
+                <strong>Load the extracted folder</strong>Turn on <b>Developer mode</b>. Choose
+                <b>Load unpacked</b>, select the folder, then pin Mars to your toolbar.
+              </li>
+              <li>
+                <strong>Connect your model</strong>In <b>Settings → Providers</b>, add your key or local
+                server. Select <b>Find models</b>, choose one and try Chat on a public page.
+              </li>
+            </ol>
+            <p id="browser-note">
+              Use Chrome 125 or newer. Review the requested permissions before installing.
+            </p>
+            <span class="sr" id="copied" role="status"></span>
+          </div>
+        </div>
+      </section>
+      <section id="faq" class="wrap block split faq" aria-labelledby="faq-heading">
+        <div>
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-heading">Before you <em>start.</em></h2>
+          <a class="text-link" href="https://github.com/Yashwanth-H-M/Mars-browser-agent#readme"
+            >Read the documentation
+            <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-out" /></svg
+          ></a>
+        </div>
+        <div class="questions">
+          <details open>
+            <summary>
+              Which models can I use?
+              <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-plus" /></svg>
+            </summary>
+            <p>
+              Connect OpenAI, Anthropic, Google Gemini, OpenRouter or a trusted OpenAI-compatible endpoint.
+              For local models, use Ollama or LM Studio. Agent and Turbo need structured tool calling. Vision
+              input requires a compatible model.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Is Mars free?
+              <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-plus" /></svg>
+            </summary>
+            <p>
+              Mars is open source under the
+              <a href="https://github.com/Yashwanth-H-M/Mars-browser-agent/blob/main/LICENSE"
+                >Apache 2.0 license</a
+              >. You bring your own model. Your provider sets its prices, usage limits and access
+              requirements. The extension doesn’t include API credits.
+            </p>
+          </details>
+          <details>
+            <summary>
+              What information leaves my browser?
+              <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-plus" /></svg>
+            </summary>
+            <p>
+              Your model can receive messages, relevant page content and attachments. Each Chat request can
+              include the page title, address, a text excerpt and a viewport image for vision models. Masking
+              can miss private information. Local servers may also forward requests.
+            </p>
+            <p>
+              New provider keys use browser session storage. History and attachments persist locally. Review
+              the controls under Settings → Data and read the
+              <a href="https://github.com/Yashwanth-H-M/Mars-browser-agent/blob/main/PRIVACY.md"
+                >privacy policy</a
+              >.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Why does Mars need browser permissions?
+              <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-plus" /></svg>
+            </summary>
+            <p>
+              Mars uses broad site access and the browser debugger to read pages, navigate and interact with
+              controls. Optional permissions cover downloads, notifications and tab groups. Block sensitive
+              sites under Settings → Permissions. Start with public pages in a separate profile.
+            </p>
+          </details>
+          <details>
+            <summary>
+              When should I use Turbo?
+              <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-plus" /></svg>
+            </summary>
+            <p>
+              Use Turbo for tasks you’re comfortable letting Mars finish without routine approvals. It can
+              submit forms, send messages, delete items, grant website access, upload attachments and save
+              files. Sites set to Ask skip changes that need review in Turbo.
+            </p>
+            <p>
+              Recognized payments, card details, passwords and one-time codes stay manual. Detection can miss
+              risky controls. Press Stop or use Escape with the panel focused to interrupt a run. This cannot
+              undo completed actions.
+              <a href="https://github.com/Yashwanth-H-M/Mars-browser-agent/blob/main/SECURITY.md"
+                >Review security guidance</a
+              >.
+            </p>
+          </details>
+          <details>
+            <summary>
+              How do I update an unpacked installation?
+              <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-plus" /></svg>
+            </summary>
+            <p>
+              Check the
+              <a href="https://github.com/Yashwanth-H-M/Mars-browser-agent/releases/latest"
+                >latest GitHub release</a
+              >
+              and download its extension ZIP. Extract the new build into your existing extension folder, then
+              select Reload on the Mars card on your browser’s extensions page. Confirm the version before
+              using it.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <div class="foot-top">
+        <a class="brand" href="#top" aria-label="Mars home"
+          ><img src="/mars.svg" alt="" class="mark" width="36" height="36" />Mars</a
+        >
+        <nav aria-label="Footer">
+          <a href="https://github.com/Yashwanth-H-M/Mars-browser-agent"
+            >GitHub <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-out" /></svg
+          ></a>
+          <a href="https://github.com/Yashwanth-H-M/Mars-browser-agent/releases/latest">Releases</a>
+          <a href="https://github.com/Yashwanth-H-M/Mars-browser-agent/blob/main/PRIVACY.md">Privacy</a>
+          <a href="https://github.com/Yashwanth-H-M/Mars-browser-agent/blob/main/SECURITY.md">Security</a>
+          <a href="https://github.com/Yashwanth-H-M/Mars-browser-agent/blob/main/LICENSE">License</a>
+        </nav>
+      </div>
+      <div class="credit">
+        <span>Built by Yashwanth H M</span
+        ><span
+          >Planet relief data from
+          <a href="https://svs.gsfc.nasa.gov/4436/">NASA’s Scientific Visualization Studio</a></span
+        >
+      </div>
+    </footer>
+    <dialog id="flights" aria-labelledby="flights-title">
+      <div class="dialog-title">
+        <h2 id="flights-title">Flight comparison</h2>
+        <button type="button" data-close aria-label="Close flight comparison">
+          <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <p>Sample fares for a trip from San Francisco to Tokyo. No live prices or bookings.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Route</th>
+            <th>Stops</th>
+            <th>Fare</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>SFO → NRT</td>
+            <td>1 stop</td>
+            <td>$660</td>
+          </tr>
+          <tr>
+            <td>SFO → HND</td>
+            <td>Nonstop</td>
+            <td>$742</td>
+          </tr>
+          <tr>
+            <td>SFO → NRT</td>
+            <td>Nonstop</td>
+            <td>$810</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>The $660 flight has a stop. Of the two nonstop flights, the $742 flight to Haneda costs less.</p>
+    </dialog>
+    <dialog id="movie" aria-labelledby="movie-title">
+      <div class="dialog-title">
+        <h2 id="movie-title">Mars in action · Earlier build</h2>
+        <button type="button" data-close aria-label="Close video">
+          <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <video
+        controls
+        playsinline
+        muted
+        preload="none"
+        poster="/comparison.webp"
+        aria-label="Silent browser recording of Mars comparing Earth and Mars"
+      ></video>
+      <p>
+        Mars reads the rotation periods on NASA’s Earth and Mars pages, compares them and reports the
+        difference in the side panel.
+        <a href="https://yashwanth-hm.vercel.app/mars-comparison.mp4"
+          >Open recording directly
+          <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-out" /></svg
+        ></a>
+      </p>
+    </dialog>
+  </body>
+</html>
