@@ -34,10 +34,11 @@ const film = $("#movie");
 const video = $("video");
 for (const link of all(".film")) {
   link.addEventListener("click", (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !film.showModal) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!film.showModal || !video.canPlayType("video/mp4")) return;
     event.preventDefault();
     film.showModal();
-    if (!video.hasAttribute("src")) video.src = "/demo.webm";
+    if (!video.hasAttribute("src")) video.src = link.href;
     video.play().catch(() => {
       // The visible native controls allow manual playback when autoplay is blocked.
     });

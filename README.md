@@ -21,4 +21,4 @@ Existing in-page links include `#demo`, `#recording`, `#architecture` and `#inst
 - Original Mars illustration rendered from elevation data provided by [NASA’s Scientific Visualization Studio](https://svs.gsfc.nasa.gov/4436/).
 - Instrument Sans and Instrument Serif from Fontsource, hosted locally under the [Sans](fonts/LICENSE-sans.txt) and [Serif](fonts/LICENSE-italic.txt) SIL Open Font Licenses.
 - Selected brand glyphs from [Simple Icons](https://simpleicons.org/). Trademarks belong to their respective owners.
-- The poster and WebM are derived from the [existing Mars comparison recording](https://yashwanth-hm.vercel.app/mars-comparison.mp4). The original remains available as a playback fallback.
+- [We asked Mars about Mars](we-asked-mars.mp4) is a 16-second edit of a real 48-second Auto mode run on an earlier build. It uses the [original two-tab NASA recording](https://yashwanth-hm.vercel.app/mars-comparison.mp4) and an original instrumental score. The [poster](we-asked-mars.webp) is a frame from the edit.

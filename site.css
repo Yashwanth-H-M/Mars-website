@@ -944,7 +944,7 @@ select {
   grid-template-columns: 1.22fr 1fr;
 }
 .screen {
-  aspect-ratio: 960/570;
+  aspect-ratio: 1;
   border-radius: 20px;
   overflow: hidden;
   display: grid;
@@ -957,11 +957,11 @@ select {
   width: 100%;
   height: auto;
   display: block;
-  filter: brightness(0.76);
+  filter: brightness(0.94);
   transition: filter 0.25s;
 }
 .screen:hover img {
-  filter: brightness(0.94);
+  filter: brightness(1.04);
 }
 .play,
 .duration {
@@ -970,6 +970,8 @@ select {
   place-items: center;
 }
 .play {
+  left: 6%;
+  bottom: 8%;
   color: #191515;
   background: #fff6ef;
   width: 74px;
@@ -1339,15 +1341,31 @@ tr:nth-child(2) {
   background: #ff784912;
 }
 #movie {
-  width: min(94vw, 980px, 110vh);
+  width: min(94vw, 810px, max(360px, 94dvh - 160px));
+  max-height: 96dvh;
 }
 #movie video {
   display: block;
   width: 100%;
-  aspect-ratio: 96/57;
+  aspect-ratio: 1;
+  object-fit: contain;
   border-radius: 10px;
   background: #000;
   margin-bottom: 14px;
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  #movie[open] {
+    width: min(96vw, 810px);
+    display: grid;
+    grid-template-columns: min(48%, 96dvh - 40px) 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 16px;
+    padding: 16px;
+  }
+  #movie video {
+    grid-area: 1 / 1 / 3 / 2;
+    margin: auto;
+  }
 }
 #movie a {
   color: #ffac8d;

@@ -375,7 +375,7 @@
                 ><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-download" /></svg>
                 Download Mars</a
               >
-              <a class="button quiet film" href="https://yashwanth-hm.vercel.app/mars-comparison.mp4"
+              <a class="button quiet film" href="/we-asked-mars.mp4" aria-haspopup="dialog"
                 ><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-play" /></svg> Watch
                 demo</a
               >
@@ -582,23 +582,24 @@
       <section id="architecture" class="wrap block story split" aria-labelledby="story-heading">
         <figure id="recording">
           <a
-            href="https://yashwanth-hm.vercel.app/mars-comparison.mp4"
+            href="/we-asked-mars.mp4"
             class="screen film"
-            aria-label="0:20 — Play a recording of an earlier Mars build"
+            aria-haspopup="dialog"
+            aria-label="Play We asked Mars about Mars, a 16-second edit of an earlier Auto mode run"
           >
             <img
               loading="lazy"
-              src="/comparison.webp"
-              width="960"
-              height="570"
-              alt="An earlier version of Mars comparing the lengths of a day on Earth and Mars from two NASA pages"
+              src="/we-asked-mars.webp"
+              width="900"
+              height="900"
+              alt="We asked Mars about Mars"
             />
             <span class="play"
               ><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-play" /></svg></span
-            ><span class="duration">0:20</span>
+            ><span class="duration">0:16</span>
           </a>
           <figcaption class="caption">
-            Product recording · Earlier build · Earth and Mars compared across two tabs
+            Recorded in Auto mode on an earlier build · 16-second edit
           </figcaption>
         </figure>
         <div>
@@ -866,7 +867,7 @@
     </dialog>
     <dialog id="movie" aria-labelledby="movie-title">
       <div class="dialog-title">
-        <h2 id="movie-title">Mars in action · Earlier build</h2>
+        <h2 id="movie-title">We asked Mars about Mars</h2>
         <button type="button" data-close aria-label="Close video">
           <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-close" /></svg>
         </button>
@@ -874,16 +875,16 @@
       <video
         controls
         playsinline
-        muted
         preload="none"
-        poster="/comparison.webp"
-        aria-label="Silent browser recording of Mars comparing Earth and Mars"
+        poster="/we-asked-mars.webp"
+        aria-label="We asked Mars about Mars"
+        aria-describedby="movie-summary"
       ></video>
-      <p>
-        Mars reads the rotation periods on NASA’s Earth and Mars pages, compares them and reports the
-        difference in the side panel.
-        <a href="https://yashwanth-hm.vercel.app/mars-comparison.mp4"
-          >Open recording directly
+      <p id="movie-summary">
+        In this 16-second edit of an earlier Auto mode run, Mars compares two NASA tabs.
+        NASA’s rounded figures show that Mars takes about 42 minutes longer than Earth to rotate.
+        <a href="/we-asked-mars.mp4"
+          >Open MP4
           <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-out" /></svg
         ></a>
       </p>
