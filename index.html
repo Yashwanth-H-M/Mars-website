@@ -359,7 +359,7 @@
         <div class="wrap hero-body">
           <div class="intro">
             <a href="https://github.com/Yashwanth-H-M/Mars-browser-agent/releases/latest" class="release"
-              ><span></span>v0.12.29 <b></b> See what’s new
+              ><span></span>v0.12.30 <b></b> See what’s new
               <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-right" /></svg
             ></a>
             <h1 id="headline">Your browser,<br /><em>on a mission.</em></h1>
@@ -371,7 +371,7 @@
               <a
                 id="chrome-download"
                 class="button hot"
-                href="https://github.com/Yashwanth-H-M/Mars-browser-agent/releases/download/v0.12.29/Mars-0.12.29-WXT.zip?download=1"
+                href="https://github.com/Yashwanth-H-M/Mars-browser-agent/releases/download/v0.12.30/Mars-0.12.30-WXT.zip?download=1"
                 ><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-download" /></svg>
                 Download Mars</a
               >
@@ -474,7 +474,7 @@
               <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-turbo" /></svg>
               <span
                 ><strong>Turbo</strong>Let Mars act without routine approval cards. It can send, delete,
-                upload, and grant website access.</span
+                upload, and authorize third-party apps on websites.</span
               ><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-right" /></svg>
             </button>
           </div>
@@ -638,12 +638,12 @@
             </p>
             <a
               class="button dark"
-              href="https://github.com/Yashwanth-H-M/Mars-browser-agent/releases/download/v0.12.29/Mars-0.12.29-WXT.zip?download=1"
+              href="https://github.com/Yashwanth-H-M/Mars-browser-agent/releases/download/v0.12.30/Mars-0.12.30-WXT.zip?download=1"
               ><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-download" /></svg>
               Download Mars</a
             >
             <div class="version" id="release">
-              v0.12.29 <span>·</span>
+              v0.12.30 <span>·</span>
               <a href="https://github.com/Yashwanth-H-M/Mars-browser-agent/releases/latest"
                 >Latest release
                 <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-out" /></svg
@@ -681,7 +681,7 @@
               </li>
               <li>
                 <strong>Connect your model</strong>In <b>Settings → Providers</b>, add your key or local
-                server. Select <b>Find models</b>, choose one and try Chat on a public page.
+                server. Select <b>Find models</b>, approve model-server access and choose one. In <b>Settings → Permissions</b>, allow the current website or all websites before browser tasks.
               </li>
             </ol>
             <p id="browser-note">
@@ -749,24 +749,25 @@
               <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-plus" /></svg>
             </summary>
             <p>
-              Mars uses broad site access and the browser debugger to read pages, navigate and interact with
-              controls. Optional permissions cover downloads, notifications and tab groups. Block sensitive
-              sites under Settings → Permissions. Start with public pages in a separate profile.
+              Mars retains the browser debugger for reading pages, navigation and interaction. Website access starts off.
+              Allow one HTTP/HTTPS site, or explicitly choose all websites for cross-site tasks. Model-server access
+              is separate. Optional permissions cover downloads, notifications and tab groups. Block sensitive sites
+              under Settings → Permissions. Start with public pages in a separate profile.
             </p>
           </details>
           <details>
             <summary>
-              What changed in v0.12.29?
+              What changed in v0.12.30?
               <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-plus" /></svg>
             </summary>
             <p>
-              Open Mars once per window. When you switch between tabs assigned to a task, the panel follows
-              its conversation. Unrelated tabs show their own context. Save any draft before switching.
+              Website access is optional, with per-site or all-websites consent and separate model-server access.
+              Permission removal stops affected browser sessions. Core automation and the single-window side panel remain intact.
             </p>
             <p>
-              Turbo no longer inherits the old default of eight turns. To remove a custom limit, choose
-              Settings → General → Turn limit → None. Mars still pauses after eight turns without verified
-              progress or new evidence.
+              The release passed 1,187 offline tests, real Chrome permission checks and an in-place upgrade test
+              that preserved synthetic settings, history and attachments. Four live-provider tests were skipped.
+              <a href="https://github.com/Yashwanth-H-M/Mars-browser-agent/releases/tag/v0.12.30">Read release notes</a>.
             </p>
           </details>
           <details>
@@ -776,7 +777,7 @@
             </summary>
             <p>
               Use Turbo for tasks you’re comfortable letting Mars finish without routine approvals. It can
-              submit forms, send messages, delete items, grant website access, upload attachments and save
+              submit forms, send messages, delete items, authorize third-party apps on websites, upload attachments and save
               files. Sites set to Ask skip changes that need review in Turbo.
             </p>
             <p>
@@ -799,8 +800,8 @@
                 >latest GitHub release</a
               >
               and download its extension ZIP. Extract the new build into your existing extension folder, then
-              select Reload on the Mars card on your browser’s extensions page. Confirm the version before
-              using it.
+              select Reload on the Mars card on your browser’s extensions page. Confirm version 0.12.30 and
+              choose website access again. Keep the same folder to preserve local history and settings.
             </p>
           </details>
         </div>
